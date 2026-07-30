@@ -266,49 +266,6 @@
             max-width: 50ch;
         }
 
-        /* ===== CURRENTLY / PRODUCT STRIP ===== */
-        .now {
-            display: grid;
-            grid-template-columns: 210px 1fr auto;
-            gap: 56px;
-            align-items: center;
-        }
-
-        .now-title {
-            font-family: var(--serif);
-            font-size: 2rem;
-            line-height: 1.1;
-            margin-bottom: 10px;
-        }
-
-        .now-title .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            vertical-align: middle;
-            margin-left: 14px;
-            font-family: var(--sans);
-            font-size: 0.64rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--clay);
-            border: 1px solid rgba(176, 81, 44, 0.35);
-            border-radius: 100px;
-            padding: 4px 11px 3px;
-        }
-
-        .now-title .badge i {
-            width: 5px; height: 5px;
-            border-radius: 50%;
-            background: var(--clay);
-            animation: blip 2.4s ease-in-out infinite;
-        }
-
-        @keyframes blip { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-
-        .now-body { font-size: 1rem; color: var(--ink-2); max-width: 54ch; }
-
         /* ===== ABOUT PILLARS ===== */
         .pillars {
             display: grid;
@@ -487,7 +444,7 @@
         @media (max-width: 900px) {
             .hero-grid { grid-template-columns: 1fr; gap: 34px; align-items: start; }
             .hero-aside { padding-bottom: 0; }
-            .cols, .now { grid-template-columns: 1fr; gap: 26px; }
+            .cols { grid-template-columns: 1fr; gap: 26px; }
             .pillars { grid-template-columns: 1fr; gap: 0; }
             .pillar { margin-top: 30px; }
             .pillars .pillar:first-child { margin-top: 0; }
@@ -555,8 +512,8 @@
             <div class="hero-aside">
                 <p class="hero-sub sr sr-d2">We design and build native software end to end — the first sketch, the code, the App Store listing, and every update after it. Small team, one point of view.</p>
                 <div class="hero-actions sr sr-d3">
-                    <a href="https://render.polivrapps.com" target="_blank" rel="noopener" class="link-rule primary">See Kitchen AI <span class="arr">↗</span></a>
-                    <a href="#work" class="link-rule">What we do <span class="arr">→</span></a>
+                    <a href="#work" class="link-rule primary">What we do <span class="arr">→</span></a>
+                    <a href="#contact" class="link-rule">Get in touch <span class="arr">→</span></a>
                 </div>
             </div>
         </div>
@@ -593,25 +550,11 @@
     </div>
 </section>
 
-<!-- CURRENTLY -->
-<section class="band tinted">
-    <div class="wrap">
-        <div class="now">
-            <div class="label sr">02 — Currently</div>
-            <div class="sr sr-d1">
-                <div class="now-title">Kitchen AI <span class="badge"><i></i>Live</span></div>
-                <p class="now-body">Turns a hand-drawn kitchen sketch into a photoreal render in about a minute. Built for the people who draw kitchens for a living, and running in production today.</p>
-            </div>
-            <a href="https://render.polivrapps.com" target="_blank" rel="noopener" class="link-rule primary sr sr-d2">Open <span class="arr">↗</span></a>
-        </div>
-    </div>
-</section>
-
 <!-- STUDIO -->
-<section class="band" id="about">
+<section class="band tinted" id="about">
     <div class="wrap">
         <div class="cols">
-            <div class="col-label label sr">03 — Studio</div>
+            <div class="col-label label sr">02 — Studio</div>
             <div>
                 <h2 class="h2 sr">We build software that respects the people who use it.</h2>
                 <p class="lede sr sr-d1">PoliVRapps is the app studio behind PoliVR — a small group of designers and engineers who care about craft, and who think good software should be useful first and a pleasure to use second.</p>
@@ -631,11 +574,11 @@
 </section>
 
 <!-- CONTACT -->
-<section class="band tinted" id="contact">
+<section class="band" id="contact">
     <div class="wrap">
         <div class="contact-grid">
             <div>
-                <div class="label sr" style="margin-bottom:22px;">04 — Contact</div>
+                <div class="label sr" style="margin-bottom:22px;">03 — Contact</div>
                 <h2 class="h2 sr">Get in touch.</h2>
                 <div class="contact-rows sr sr-d1">
                     <div class="contact-row">
@@ -645,10 +588,6 @@
                     <div class="contact-row">
                         <div class="label">Studio</div>
                         <div class="contact-val">PoliVRapps — a studio by PoliVR</div>
-                    </div>
-                    <div class="contact-row">
-                        <div class="label">Live work</div>
-                        <div class="contact-val"><a href="https://render.polivrapps.com" target="_blank" rel="noopener">render.polivrapps.com</a></div>
                     </div>
                 </div>
             </div>
