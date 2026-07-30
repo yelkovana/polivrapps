@@ -3,59 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PoliVRapps</title>
-    <meta name="description" content="PoliVRapps is an app studio by PoliVR — we design and build thoughtful software for the people who use it.">
+    <title>PoliVRapps — An app studio by PoliVR</title>
+    <meta name="description" content="PoliVRapps is an independent app studio by PoliVR. We design and build native iOS software in-house — from first sketch to App Store and everything after.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --white: #ffffff;
-            --bg-light: #f5f5f7;
-            --blue: #0071e3;
-            --blue-hover: #0077ed;
-            --blue-bg: #f5f8ff;
-            --text-primary: #1d1d1f;
-            --text-secondary: #6e6e73;
-            --text-tertiary: #86868b;
-            --border: #d2d2d7;
-            --nav-bg: rgba(251, 251, 253, 0.8);
+            --paper: #faf7f2;
+            --paper-2: #f2ebe1;
+            --ink: #191511;
+            --ink-2: #5c544a;
+            --ink-3: #8f8779;
+            --rule: #ddd4c6;
+            --clay: #b0512c;
+            --clay-deep: #8e3f21;
+
+            --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+            --pad: 40px;
+            --max: 1180px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            background: var(--white);
-            color: var(--text-primary);
+            font-family: var(--sans);
+            background: var(--paper);
+            color: var(--ink);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            line-height: 1.47059;
-            font-weight: 400;
-            letter-spacing: -0.022em;
+            font-size: 16px;
+            line-height: 1.6;
+            letter-spacing: -0.005em;
         }
 
-        ::selection { background: var(--blue); color: #fff; }
+        ::selection { background: var(--clay); color: var(--paper); }
+
+        .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            pointer-events: none;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ===== TYPE ===== */
+        .display {
+            font-family: var(--serif);
+            font-weight: 400;
+            letter-spacing: -0.015em;
+            line-height: 1.02;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--ink-3);
+        }
+
+        em.accent { font-style: italic; color: var(--clay); }
 
         /* ===== NAV ===== */
         nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
+            position: sticky;
+            top: 0;
             z-index: 1000;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--nav-bg);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 0.5px solid rgba(0,0,0,0.08);
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--rule);
         }
 
         .nav-inner {
-            width: 100%;
-            max-width: 1024px;
-            padding: 0 22px;
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 var(--pad);
+            height: 68px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -64,568 +95,594 @@
         .nav-logo {
             display: flex;
             align-items: center;
-            gap: 9px;
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-primary);
+            gap: 11px;
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            color: var(--ink);
             text-decoration: none;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.01em;
         }
 
         .nav-logo .mark {
-            width: 24px; height: 24px;
-            border-radius: 6px;
-            background: linear-gradient(135deg, #2e7bff, #0a45a3);
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 0.8rem; font-weight: 700;
-            letter-spacing: 0;
+            width: 9px;
+            height: 9px;
+            background: var(--clay);
+            transform: rotate(45deg);
+            flex: none;
         }
 
         .nav-links {
             display: flex;
-            gap: 28px;
+            align-items: center;
+            gap: 30px;
             list-style: none;
         }
 
         .nav-links a {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--ink-2);
             text-decoration: none;
-            transition: color 0.2s;
+            padding-bottom: 2px;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
 
-        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+        .nav-links a.live { color: var(--clay); }
+        .nav-links a.live:hover { border-bottom-color: var(--clay); }
 
-        .nav-hamburger { display: none; cursor: pointer; padding: 8px; }
-        .nav-hamburger svg { display: block; }
+        .nav-hamburger { display: none; cursor: pointer; padding: 6px 0; color: var(--ink); }
 
         /* ===== HERO ===== */
         .hero {
-            padding: 170px 24px 110px;
-            text-align: center;
-            background: var(--text-primary);
-            color: var(--white);
+            padding: 108px 0 76px;
             position: relative;
             overflow: hidden;
         }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 140%; height: 140%;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(ellipse at 50% 35%, rgba(0,113,227,0.16) 0%, transparent 60%);
+        .hero-meta {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 44px;
         }
 
-        .hero-content { position: relative; max-width: 760px; margin: 0 auto; }
+        .hero-meta span { display: flex; align-items: center; gap: 18px; }
+        .hero-meta .dash { width: 26px; height: 1px; background: var(--rule); }
 
-        .hero-label {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--blue);
-            letter-spacing: 0.01em;
-            margin-bottom: 16px;
-            opacity: 0;
-            animation: rise 0.8s 0.1s ease forwards;
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 64px;
+            align-items: end;
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 6.5vw, 4.5rem);
-            font-weight: 700;
-            letter-spacing: -0.04em;
-            line-height: 1.07;
-            margin-bottom: 22px;
-            opacity: 0;
-            animation: rise 0.8s 0.25s ease forwards;
-        }
-
-        .hero p {
-            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            font-family: var(--serif);
             font-weight: 400;
-            color: rgba(255,255,255,0.72);
-            max-width: 540px;
-            margin: 0 auto 38px;
-            line-height: 1.5;
-            opacity: 0;
-            animation: rise 0.8s 0.4s ease forwards;
+            font-size: clamp(2.9rem, 7.4vw, 6.2rem);
+            line-height: 0.98;
+            letter-spacing: -0.022em;
+            max-width: 14ch;
         }
 
-        .hero-cta {
+        .hero-aside { padding-bottom: 12px; }
+
+        .hero-sub {
+            font-size: clamp(1rem, 1.5vw, 1.1rem);
+            color: var(--ink-2);
+            max-width: 42ch;
+            line-height: 1.62;
+            padding-top: 26px;
+            border-top: 1px solid var(--rule);
+            margin-bottom: 40px;
+        }
+
+        .hero-actions { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+
+        .link-rule {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 9px;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--ink);
+            transition: color 0.22s, border-color 0.22s, gap 0.22s;
+        }
+
+        .link-rule.primary { color: var(--clay); border-bottom-color: var(--clay); }
+        .link-rule:hover { gap: 14px; color: var(--clay-deep); border-bottom-color: var(--clay-deep); }
+        .link-rule .arr { font-family: var(--serif); font-size: 1.1rem; line-height: 1; }
+
+        /* ===== SECTION FRAME ===== */
+        .band { padding: 92px 0; border-top: 1px solid var(--rule); }
+        .band.tinted { background: var(--paper-2); }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 56px;
+        }
+
+        .col-label { padding-top: 6px; }
+
+        .h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(1.9rem, 3.9vw, 3.1rem);
+            line-height: 1.06;
+            letter-spacing: -0.018em;
+            margin-bottom: 22px;
+        }
+
+        .lede {
+            font-size: 1.06rem;
+            color: var(--ink-2);
+            max-width: 52ch;
+            line-height: 1.65;
+        }
+
+        /* ===== NUMBERED LIST ===== */
+        .index-list { margin-top: 54px; border-top: 1px solid var(--rule); }
+
+        .index-row {
+            display: grid;
+            grid-template-columns: 64px minmax(180px, 260px) 1fr;
+            gap: 28px;
+            align-items: start;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--rule);
+            transition: background 0.25s;
+        }
+
+        .index-row:hover { background: rgba(176, 81, 44, 0.035); }
+
+        .index-num {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--clay);
+            padding-top: 3px;
+        }
+
+        .index-title {
+            font-family: var(--serif);
+            font-size: 1.65rem;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            transition: transform 0.28s ease;
+        }
+
+        .index-row:hover .index-title { transform: translateX(6px); }
+
+        .index-body {
+            font-size: 0.97rem;
+            color: var(--ink-2);
+            line-height: 1.65;
+            max-width: 50ch;
+        }
+
+        /* ===== CURRENTLY / PRODUCT STRIP ===== */
+        .now {
+            display: grid;
+            grid-template-columns: 210px 1fr auto;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .now-title {
+            font-family: var(--serif);
+            font-size: 2rem;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .now-title .badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            background: var(--blue);
-            color: #fff;
-            padding: 12px 26px;
-            border-radius: 980px;
-            font-size: 1rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: background 0.2s;
-            opacity: 0;
-            animation: rise 0.8s 0.55s ease forwards;
-        }
-
-        .hero-cta:hover { background: var(--blue-hover); }
-        .hero-cta svg { width: 18px; height: 18px; transition: transform 0.2s; }
-        .hero-cta:hover svg { transform: translateX(3px); }
-
-        @keyframes rise {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ===== SECTION COMMONS ===== */
-        .section { padding: 110px 24px; }
-        .section-inner { max-width: 980px; margin: 0 auto; }
-        .section-gray { background: var(--bg-light); }
-
-        .section-eyebrow {
-            font-size: 0.85rem;
+            gap: 7px;
+            vertical-align: middle;
+            margin-left: 14px;
+            font-family: var(--sans);
+            font-size: 0.64rem;
             font-weight: 600;
-            color: var(--blue);
-            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--clay);
+            border: 1px solid rgba(176, 81, 44, 0.35);
+            border-radius: 100px;
+            padding: 4px 11px 3px;
         }
 
-        .section-heading {
-            font-size: clamp(1.8rem, 4vw, 3rem);
-            font-weight: 700;
-            letter-spacing: -0.035em;
-            line-height: 1.1;
-            color: var(--text-primary);
-            margin-bottom: 16px;
+        .now-title .badge i {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--clay);
+            animation: blip 2.4s ease-in-out infinite;
         }
 
-        .section-subheading {
-            font-size: clamp(1rem, 1.8vw, 1.2rem);
-            color: var(--text-secondary);
-            max-width: 600px;
-            line-height: 1.5;
-        }
+        @keyframes blip { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
-        /* ===== WHAT WE DO ===== */
-        .cap-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 20px;
-            margin-top: 56px;
-        }
+        .now-body { font-size: 1rem; color: var(--ink-2); max-width: 54ch; }
 
-        .cap-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 36px 32px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .cap-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 36px rgba(0,0,0,0.06);
-        }
-
-        .cap-icon {
-            width: 48px; height: 48px;
-            border-radius: 14px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 22px;
-            font-size: 1.4rem;
-        }
-
-        .cap-icon-1 { background: linear-gradient(135deg, #e3f0ff, #c8dfff); }
-        .cap-icon-2 { background: linear-gradient(135deg, #eef0ff, #d5dbff); }
-        .cap-icon-3 { background: linear-gradient(135deg, #e6f7ff, #c8ecff); }
-
-        .cap-card h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 10px;
-            color: var(--text-primary);
-        }
-
-        .cap-card p {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        /* ===== WHO WE ARE / MISSION / VISION ===== */
-        .about-hero-text {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 80px;
-        }
-
-        .about-hero-text h2 {
-            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-            color: var(--text-primary);
-            margin-bottom: 16px;
-        }
-
-        .about-hero-text p {
-            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        .values-grid {
+        /* ===== ABOUT PILLARS ===== */
+        .pillars {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 0 56px;
+            margin-top: 60px;
         }
 
-        .value-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 40px 36px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+        .pillar { padding-top: 26px; border-top: 1px solid var(--rule); }
 
-        .value-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 36px rgba(0,0,0,0.06);
-        }
-
-        .value-icon {
-            width: 48px; height: 48px;
-            border-radius: 14px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 20px;
+        .pillar h3 {
+            font-family: var(--serif);
+            font-weight: 400;
             font-size: 1.5rem;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
         }
 
-        .value-icon-mission { background: linear-gradient(135deg, #e3f0ff, #c8dfff); }
-        .value-icon-vision { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
-
-        .value-card h3 {
-            font-size: 1.35rem;
+        .pillar h3 .k {
+            font-family: var(--sans);
+            font-size: 0.68rem;
             font-weight: 600;
-            letter-spacing: -0.02em;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--clay);
+            display: block;
             margin-bottom: 10px;
-            color: var(--text-primary);
         }
 
-        .value-card p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
+        .pillar p { font-size: 0.97rem; color: var(--ink-2); line-height: 1.68; }
 
         /* ===== CONTACT ===== */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            margin-top: 48px;
-            align-items: center;
+            gap: 56px;
+            align-items: stretch;
         }
 
-        .contact-item { margin-bottom: 28px; }
+        .contact-rows { margin-top: 8px; }
 
-        .contact-label {
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-tertiary);
-            margin-bottom: 4px;
+        .contact-row {
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--rule);
+            align-items: baseline;
         }
 
-        .contact-val {
-            font-size: 1.05rem;
-            font-weight: 500;
-            color: var(--text-primary);
-            line-height: 1.5;
-        }
+        .contact-row:first-child { border-top: 1px solid var(--rule); }
 
-        .contact-val a { color: var(--blue); text-decoration: none; }
-        .contact-val a:hover { text-decoration: underline; }
+        .contact-val { font-size: 1.02rem; color: var(--ink); }
+        .contact-val a { color: var(--clay); text-decoration: none; border-bottom: 1px solid rgba(176,81,44,0.35); }
+        .contact-val a:hover { border-bottom-color: var(--clay); }
 
-        .contact-card {
-            background: linear-gradient(145deg, #1d1d1f, #2d2d30);
-            border-radius: 20px;
-            height: 280px;
+        .stamp {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 40px;
+            min-height: 300px;
             display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-direction: column;
+            justify-content: space-between;
             position: relative;
             overflow: hidden;
         }
 
-        .contact-card::before {
+        .stamp::after {
             content: '';
             position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(0,113,227,0.12) 0%, transparent 60%);
-        }
-
-        .contact-pin {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-pin-label {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.12);
-            padding: 8px 20px;
-            border-radius: 12px;
-            color: #fff;
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-
-        .contact-pin-dot {
-            width: 12px; height: 12px;
-            background: var(--blue);
+            right: -60px; bottom: -90px;
+            width: 260px; height: 260px;
+            border: 1px solid rgba(250,247,242,0.12);
             border-radius: 50%;
-            box-shadow: 0 0 0 4px rgba(0,113,227,0.2), 0 0 0 8px rgba(0,113,227,0.08);
-            animation: pulse 2.5s ease-in-out infinite;
         }
 
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 4px rgba(0,113,227,0.2), 0 0 0 8px rgba(0,113,227,0.08); }
-            50% { box-shadow: 0 0 0 8px rgba(0,113,227,0.15), 0 0 0 16px rgba(0,113,227,0.05); }
+        .stamp .label { color: rgba(250,247,242,0.45); }
+
+        .stamp-word {
+            font-family: var(--serif);
+            font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+            line-height: 1.02;
+            letter-spacing: -0.02em;
+            position: relative;
         }
 
-        .contact-bg-word {
-            position: absolute;
-            font-size: 4rem;
-            font-weight: 700;
-            color: rgba(255,255,255,0.025);
-            letter-spacing: -0.04em;
-            white-space: nowrap;
+        .stamp-word em { font-style: italic; color: #d98a5f; }
+
+        .stamp-foot {
+            font-size: 0.82rem;
+            color: rgba(250,247,242,0.5);
+            position: relative;
         }
 
         /* ===== FOOTER ===== */
         footer {
-            background: var(--bg-light);
-            padding: 28px 24px;
-            text-align: center;
-            font-size: 0.78rem;
-            color: var(--text-tertiary);
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--rule);
+            padding: 34px 0 42px;
         }
 
-        footer .foot-links {
-            margin-bottom: 10px;
+        .foot-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 var(--pad);
             display: flex;
-            gap: 22px;
-            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
             flex-wrap: wrap;
         }
 
-        footer a { color: var(--text-secondary); text-decoration: none; }
-        footer a:hover { color: var(--blue); }
+        .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
 
-        /* ===== MOBILE NAV OVERLAY ===== */
+        .foot-links a {
+            font-size: 0.8rem;
+            color: var(--ink-2);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .foot-links a:hover { color: var(--clay); }
+
+        .foot-copy { font-size: 0.8rem; color: var(--ink-3); }
+
+        /* ===== MOBILE OVERLAY ===== */
         .mobile-overlay {
             display: none;
             position: fixed;
             inset: 0;
             z-index: 1001;
-            background: rgba(251,251,253,0.97);
-            backdrop-filter: blur(30px);
+            background: var(--paper);
             flex-direction: column;
-            align-items: center;
             justify-content: center;
-            gap: 16px;
+            gap: 4px;
+            padding: 0 var(--pad);
         }
 
         .mobile-overlay.open { display: flex; }
 
         .mobile-overlay a {
-            font-size: 1.4rem;
-            font-weight: 500;
-            color: var(--text-primary);
+            font-family: var(--serif);
+            font-size: 2rem;
+            color: var(--ink);
             text-decoration: none;
-            padding: 8px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--rule);
         }
 
-        .mobile-overlay a:hover { color: var(--blue); }
+        .mobile-overlay a:last-of-type { border-bottom: none; }
+        .mobile-overlay a.live { color: var(--clay); }
 
         .mobile-close {
             position: absolute;
-            top: 12px; right: 20px;
+            top: 18px; right: var(--pad);
             background: none; border: none;
-            font-size: 1.8rem;
-            color: var(--text-primary);
+            font-size: 2rem;
+            line-height: 1;
+            color: var(--ink);
             cursor: pointer;
         }
 
-        /* ===== SCROLL REVEAL ===== */
-        .sr { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
-        .sr.visible { opacity: 1; transform: translateY(0); }
-        .sr-d1 { transition-delay: 0.08s; }
-        .sr-d2 { transition-delay: 0.16s; }
-        .sr-d3 { transition-delay: 0.24s; }
+        /* ===== REVEAL ===== */
+        .sr { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .sr.visible { opacity: 1; transform: none; }
+        .sr-d1 { transition-delay: 0.07s; }
+        .sr-d2 { transition-delay: 0.14s; }
+        .sr-d3 { transition-delay: 0.21s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sr { opacity: 1; transform: none; transition: none; }
+            html { scroll-behavior: auto; }
+        }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 734px) {
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 34px; align-items: start; }
+            .hero-aside { padding-bottom: 0; }
+            .cols, .now { grid-template-columns: 1fr; gap: 26px; }
+            .pillars { grid-template-columns: 1fr; gap: 0; }
+            .pillar { margin-top: 30px; }
+            .pillars .pillar:first-child { margin-top: 0; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 640px) {
+            :root { --pad: 22px; }
             .nav-links { display: none; }
             .nav-hamburger { display: block; }
-            .cap-grid { grid-template-columns: 1fr; }
-            .values-grid { grid-template-columns: 1fr; }
-            .contact-grid { grid-template-columns: 1fr; }
-            .hero { padding: 140px 24px 80px; }
-            .section { padding: 76px 24px; }
+            .hero { padding: 68px 0 56px; }
+            .hero-meta { margin-bottom: 30px; flex-wrap: wrap; gap: 10px; }
+            .hero h1 { max-width: 100%; }
+            .band { padding: 64px 0; }
+            .index-row { grid-template-columns: 40px 1fr; gap: 14px; }
+            .index-body { grid-column: 2; }
+            .index-title { font-size: 1.4rem; }
+            .stamp { padding: 28px; min-height: 240px; }
         }
     </style>
 </head>
 <body>
 
+<div class="grain"></div>
+
 <!-- NAV -->
 <nav>
     <div class="nav-inner">
-        <a href="#" class="nav-logo"><span class="mark">P</span>PoliVRapps</a>
+        <a href="#top" class="nav-logo"><span class="mark"></span>PoliVRapps</a>
         <ul class="nav-links">
-            <li><a href="#top">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="https://render.polivrapps.com" target="_blank" rel="noopener">Kitchen AI</a></li>
-            <li><a href="/terms-of-use">Terms of Use</a></li>
-            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="#work">What we do</a></li>
+            <li><a href="#about">Studio</a></li>
+            <li><a href="https://render.polivrapps.com" target="_blank" rel="noopener" class="live">Kitchen AI ↗</a></li>
+            <li><a href="/terms-of-use">Terms</a></li>
+            <li><a href="/privacy-policy">Privacy</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="nav-hamburger" onclick="document.getElementById('mob').classList.add('open')">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="5" x2="16" y2="5"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="13" x2="16" y2="13"/></svg>
+        <div class="nav-hamburger" onclick="document.getElementById('mob').classList.add('open')" role="button" aria-label="Open menu">
+            <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="0" y1="1" x2="22" y2="1"/><line x1="0" y1="11" x2="22" y2="11"/></svg>
         </div>
     </div>
 </nav>
 
-<!-- Mobile Overlay -->
+<!-- MOBILE MENU -->
 <div class="mobile-overlay" id="mob">
-    <button class="mobile-close" onclick="this.parentElement.classList.remove('open')">&times;</button>
-    <a href="#top" onclick="closeMob()">Home</a>
-    <a href="#about" onclick="closeMob()">About</a>
-    <a href="https://render.polivrapps.com" target="_blank" rel="noopener">Kitchen AI</a>
-    <a href="/terms-of-use">Terms of Use</a>
-    <a href="/privacy-policy">Privacy Policy</a>
+    <button class="mobile-close" onclick="closeMob()" aria-label="Close menu">&times;</button>
+    <a href="#work" onclick="closeMob()">What we do</a>
+    <a href="#about" onclick="closeMob()">Studio</a>
+    <a href="https://render.polivrapps.com" target="_blank" rel="noopener" class="live">Kitchen AI ↗</a>
+    <a href="/terms-of-use">Terms</a>
+    <a href="/privacy-policy">Privacy</a>
     <a href="#contact" onclick="closeMob()">Contact</a>
 </div>
 
 <!-- HERO -->
-<div class="hero" id="top">
-    <div class="hero-content">
-        <div class="hero-label">PoliVRapps</div>
-        <h1>Software, thoughtfully made.</h1>
-        <p>An app studio by PoliVR. We design and build software with a focus on the details that make it a pleasure to use.</p>
-        <a href="#about" class="hero-cta">
-            Learn more
-            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h10M10 5l4 4-4 4"/></svg>
-        </a>
+<header class="hero" id="top">
+    <div class="wrap">
+        <div class="hero-meta label sr">
+            <span>An app studio by PoliVR</span>
+            <span class="dash"></span>
+            <span>iOS &amp; web, built in-house</span>
+        </div>
+        <div class="hero-grid">
+            <h1 class="sr sr-d1">An app studio that finishes what it <em class="accent">starts</em>.</h1>
+            <div class="hero-aside">
+                <p class="hero-sub sr sr-d2">We design and build native software end to end — the first sketch, the code, the App Store listing, and every update after it. Small team, one point of view.</p>
+                <div class="hero-actions sr sr-d3">
+                    <a href="https://render.polivrapps.com" target="_blank" rel="noopener" class="link-rule primary">See Kitchen AI <span class="arr">↗</span></a>
+                    <a href="#work" class="link-rule">What we do <span class="arr">→</span></a>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+</header>
 
 <!-- WHAT WE DO -->
-<div class="section" id="work">
-    <div class="section-inner">
-        <div class="sr">
-            <div class="section-eyebrow">What We Do</div>
-            <h2 class="section-heading">From idea to App Store.</h2>
-            <p class="section-subheading">We handle the whole journey in-house — so every product ships with a single, consistent point of view.</p>
+<section class="band" id="work">
+    <div class="wrap">
+        <div class="cols">
+            <div class="col-label label sr">01 — Practice</div>
+            <div>
+                <h2 class="h2 sr">From a blank file to a shipped app.</h2>
+                <p class="lede sr sr-d1">Design, engineering and release all sit in the same room, so nothing gets lost in a handoff and every product ships with a single, consistent point of view.</p>
+            </div>
         </div>
-        <div class="cap-grid">
-            <div class="cap-card sr sr-d1">
-                <div class="cap-icon cap-icon-1">✦</div>
-                <h3>Product Design</h3>
-                <p>Interfaces shaped around clarity, not clutter. Every screen earns its place and every interaction feels obvious.</p>
+        <div class="index-list">
+            <div class="index-row sr">
+                <div class="index-num">01</div>
+                <div class="index-title">Product design</div>
+                <p class="index-body">Interfaces shaped around clarity, not clutter. Every screen earns its place, and every interaction does the obvious thing on the first try.</p>
             </div>
-            <div class="cap-card sr sr-d2">
-                <div class="cap-icon cap-icon-2">⌘</div>
-                <h3>iOS Development</h3>
-                <p>Native apps built with SwiftUI for performance, reliability, and a feel that genuinely belongs on the platform.</p>
+            <div class="index-row sr sr-d1">
+                <div class="index-num">02</div>
+                <div class="index-title">iOS engineering</div>
+                <p class="index-body">Native apps written in SwiftUI, with the backend and payments wired up by the same people who designed the screens. Fast, and it feels like it belongs on the platform.</p>
             </div>
-            <div class="cap-card sr sr-d3">
-                <div class="cap-icon cap-icon-3">◎</div>
-                <h3>Crafted Experiences</h3>
-                <p>We sweat the details others skip — motion, copy, and polish that turn a working app into one people love.</p>
+            <div class="index-row sr sr-d2">
+                <div class="index-num">03</div>
+                <div class="index-title">Shipping &amp; support</div>
+                <p class="index-body">Review submissions, releases, and the unglamorous work after launch — crash reports, edge cases, the update nobody notices because it just works.</p>
             </div>
         </div>
     </div>
-</div>
+</section>
 
-<!-- ABOUT -->
-<div class="section section-gray" id="about">
-    <div class="section-inner">
-        <div class="about-hero-text sr">
-            <div class="section-eyebrow">Who We Are</div>
-            <h2>We build software that respects the people who use it.</h2>
-            <p>PoliVRapps is the app studio behind PoliVR. We are a small team of designers and engineers who care deeply about craft — and we believe great software should be both useful and a pleasure to use.</p>
-        </div>
-        <div class="values-grid">
-            <div class="value-card sr sr-d1">
-                <div class="value-icon value-icon-mission">🎯</div>
-                <h3>Mission</h3>
-                <p>To build genuinely useful, beautifully made apps that make everyday life a little simpler. Our reputation rests on two things: happy users and a team that takes pride in its work.</p>
+<!-- CURRENTLY -->
+<section class="band tinted">
+    <div class="wrap">
+        <div class="now">
+            <div class="label sr">02 — Currently</div>
+            <div class="sr sr-d1">
+                <div class="now-title">Kitchen AI <span class="badge"><i></i>Live</span></div>
+                <p class="now-body">Turns a hand-drawn kitchen sketch into a photoreal render in about a minute. Built for the people who draw kitchens for a living, and running in production today.</p>
             </div>
-            <div class="value-card sr sr-d2">
-                <div class="value-icon value-icon-vision">🔭</div>
-                <h3>Vision</h3>
-                <p>To grow into a studio known for quality over quantity. We invest in continuous learning and design, and we aim to stay a step ahead by always looking for the next thing worth building.</p>
+            <a href="https://render.polivrapps.com" target="_blank" rel="noopener" class="link-rule primary sr sr-d2">Open <span class="arr">↗</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- STUDIO -->
+<section class="band" id="about">
+    <div class="wrap">
+        <div class="cols">
+            <div class="col-label label sr">03 — Studio</div>
+            <div>
+                <h2 class="h2 sr">We build software that respects the people who use it.</h2>
+                <p class="lede sr sr-d1">PoliVRapps is the app studio behind PoliVR — a small group of designers and engineers who care about craft, and who think good software should be useful first and a pleasure to use second.</p>
+            </div>
+        </div>
+        <div class="pillars">
+            <div class="pillar sr sr-d1">
+                <h3><span class="k">Mission</span>Fewer apps, made properly.</h3>
+                <p>Build genuinely useful, beautifully made apps that make an everyday task a little simpler. Our reputation rests on two things: people who keep using what we ship, and a team that takes pride in it.</p>
+            </div>
+            <div class="pillar sr sr-d2">
+                <h3><span class="k">Vision</span>Known for quality, not volume.</h3>
+                <p>Grow into a studio that is trusted for how well its work holds up. We keep learning, keep sharpening the design, and keep looking for the next thing that is actually worth building.</p>
             </div>
         </div>
     </div>
-</div>
+</section>
 
 <!-- CONTACT -->
-<div class="section" id="contact">
-    <div class="section-inner">
-        <div class="sr">
-            <div class="section-eyebrow">Contact Us</div>
-            <h2 class="section-heading">Get in touch.</h2>
-        </div>
+<section class="band tinted" id="contact">
+    <div class="wrap">
         <div class="contact-grid">
-            <div class="sr sr-d1">
-                <div class="contact-item">
-                    <div class="contact-label">Email</div>
-                    <div class="contact-val"><a href="mailto:adminpolivr@gmail.com">adminpolivr@gmail.com</a></div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-label">Studio</div>
-                    <div class="contact-val">PoliVRapps — a studio by PoliVR</div>
+            <div>
+                <div class="label sr" style="margin-bottom:22px;">04 — Contact</div>
+                <h2 class="h2 sr">Get in touch.</h2>
+                <div class="contact-rows sr sr-d1">
+                    <div class="contact-row">
+                        <div class="label">Email</div>
+                        <div class="contact-val"><a href="mailto:adminpolivr@gmail.com">adminpolivr@gmail.com</a></div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="label">Studio</div>
+                        <div class="contact-val">PoliVRapps — a studio by PoliVR</div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="label">Live work</div>
+                        <div class="contact-val"><a href="https://render.polivrapps.com" target="_blank" rel="noopener">render.polivrapps.com</a></div>
+                    </div>
                 </div>
             </div>
-            <div class="contact-card sr sr-d2">
-                <div class="contact-bg-word">PoliVRapps</div>
-                <div class="contact-pin">
-                    <div class="contact-pin-label">PoliVRapps</div>
-                    <div class="contact-pin-dot"></div>
-                </div>
+            <div class="stamp sr sr-d2">
+                <div class="label">PoliVRapps</div>
+                <div class="stamp-word">Tell us what you<br>want <em>built</em>.</div>
+                <div class="stamp-foot">We read every message.</div>
             </div>
         </div>
     </div>
-</div>
+</section>
 
 <!-- FOOTER -->
 <footer>
-    <div class="foot-links">
-        <a href="#top">Home</a>
-        <a href="#about">About</a>
-        <a href="https://render.polivrapps.com" target="_blank" rel="noopener">Kitchen AI</a>
-        <a href="/terms-of-use">Terms of Use</a>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="mailto:adminpolivr@gmail.com">Contact</a>
+    <div class="foot-inner">
+        <div class="foot-links">
+            <a href="#top">Home</a>
+            <a href="#work">What we do</a>
+            <a href="#about">Studio</a>
+            <a href="https://render.polivrapps.com" target="_blank" rel="noopener">Kitchen AI</a>
+            <a href="/terms-of-use">Terms of Use</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="mailto:adminpolivr@gmail.com">Contact</a>
+        </div>
+        <div class="foot-copy">&copy; 2026 PoliVR. All rights reserved.</div>
     </div>
-    &copy; 2026 PoliVR. All rights reserved.
 </footer>
 
 <script>
 function closeMob() { document.getElementById('mob').classList.remove('open'); }
 
-// Scroll reveal
 const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
 document.querySelectorAll('.sr').forEach(el => obs.observe(el));
 </script>
 </body>
