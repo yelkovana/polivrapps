@@ -1,622 +1,353 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PoliVRapps — An app studio by PoliVR</title>
-    <meta name="description" content="PoliVRapps is an independent app studio by PoliVR. We design and build native iOS software in-house — from first sketch to App Store and everything after.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --paper: #faf7f2;
-            --paper-2: #f2ebe1;
-            --ink: #191511;
-            --ink-2: #5c544a;
-            --ink-3: #8f8779;
-            --rule: #ddd4c6;
-            --clay: #b0512c;
-            --clay-deep: #8e3f21;
-
-            --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-
-            --pad: 40px;
-            --max: 1180px;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--sans);
-            background: var(--paper);
-            color: var(--ink);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            font-size: 16px;
-            line-height: 1.6;
-            letter-spacing: -0.005em;
-        }
-
-        ::selection { background: var(--clay); color: var(--paper); }
-
-        .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
-
-        .grain {
-            position: fixed;
-            inset: 0;
-            z-index: 900;
-            pointer-events: none;
-            opacity: 0.045;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
-
-        /* ===== TYPE ===== */
-        .display {
-            font-family: var(--serif);
-            font-weight: 400;
-            letter-spacing: -0.015em;
-            line-height: 1.02;
-        }
-
-        .label {
-            font-size: 0.7rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--ink-3);
-        }
-
-        em.accent { font-style: italic; color: var(--clay); }
-
-        /* ===== NAV ===== */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(250, 247, 242, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .nav-inner {
-            max-width: var(--max);
-            margin: 0 auto;
-            padding: 0 var(--pad);
-            height: 68px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            font-family: var(--serif);
-            font-size: 1.5rem;
-            color: var(--ink);
-            text-decoration: none;
-            letter-spacing: -0.01em;
-        }
-
-        .nav-logo .mark {
-            width: 9px;
-            height: 9px;
-            background: var(--clay);
-            transform: rotate(45deg);
-            flex: none;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 0.02em;
-            color: var(--ink-2);
-            text-decoration: none;
-            padding-bottom: 2px;
-            border-bottom: 1px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .nav-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-
-        .nav-hamburger { display: none; cursor: pointer; padding: 6px 0; color: var(--ink); }
-
-        /* ===== HERO ===== */
-        .hero {
-            padding: 108px 0 76px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-meta {
-            display: flex;
-            gap: 18px;
-            align-items: center;
-            margin-bottom: 44px;
-        }
-
-        .hero-meta span { display: flex; align-items: center; gap: 18px; }
-        .hero-meta .dash { width: 26px; height: 1px; background: var(--rule); }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.45fr 1fr;
-            gap: 64px;
-            align-items: end;
-        }
-
-        .hero h1 {
-            font-family: var(--serif);
-            font-weight: 400;
-            font-size: clamp(2.9rem, 7.4vw, 6.2rem);
-            line-height: 0.98;
-            letter-spacing: -0.022em;
-            max-width: 14ch;
-        }
-
-        .hero-aside { padding-bottom: 12px; }
-
-        .hero-sub {
-            font-size: clamp(1rem, 1.5vw, 1.1rem);
-            color: var(--ink-2);
-            max-width: 42ch;
-            line-height: 1.62;
-            padding-top: 26px;
-            border-top: 1px solid var(--rule);
-            margin-bottom: 40px;
-        }
-
-        .hero-actions { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
-
-        .link-rule {
-            display: inline-flex;
-            align-items: baseline;
-            gap: 9px;
-            font-size: 0.98rem;
-            font-weight: 500;
-            color: var(--ink);
-            text-decoration: none;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--ink);
-            transition: color 0.22s, border-color 0.22s, gap 0.22s;
-        }
-
-        .link-rule.primary { color: var(--clay); border-bottom-color: var(--clay); }
-        .link-rule:hover { gap: 14px; color: var(--clay-deep); border-bottom-color: var(--clay-deep); }
-        .link-rule .arr { font-family: var(--serif); font-size: 1.1rem; line-height: 1; }
-
-        /* ===== SECTION FRAME ===== */
-        .band { padding: 92px 0; border-top: 1px solid var(--rule); }
-        .band.tinted { background: var(--paper-2); }
-
-        .cols {
-            display: grid;
-            grid-template-columns: 210px 1fr;
-            gap: 56px;
-        }
-
-        .col-label { padding-top: 6px; }
-
-        .h2 {
-            font-family: var(--serif);
-            font-weight: 400;
-            font-size: clamp(1.9rem, 3.9vw, 3.1rem);
-            line-height: 1.06;
-            letter-spacing: -0.018em;
-            margin-bottom: 22px;
-        }
-
-        .lede {
-            font-size: 1.06rem;
-            color: var(--ink-2);
-            max-width: 52ch;
-            line-height: 1.65;
-        }
-
-        /* ===== NUMBERED LIST ===== */
-        .index-list { margin-top: 54px; border-top: 1px solid var(--rule); }
-
-        .index-row {
-            display: grid;
-            grid-template-columns: 64px minmax(180px, 260px) 1fr;
-            gap: 28px;
-            align-items: start;
-            padding: 30px 0;
-            border-bottom: 1px solid var(--rule);
-            transition: background 0.25s;
-        }
-
-        .index-row:hover { background: rgba(176, 81, 44, 0.035); }
-
-        .index-num {
-            font-family: var(--serif);
-            font-size: 1.1rem;
-            color: var(--clay);
-            padding-top: 3px;
-        }
-
-        .index-title {
-            font-family: var(--serif);
-            font-size: 1.65rem;
-            line-height: 1.15;
-            letter-spacing: -0.01em;
-            transition: transform 0.28s ease;
-        }
-
-        .index-row:hover .index-title { transform: translateX(6px); }
-
-        .index-body {
-            font-size: 0.97rem;
-            color: var(--ink-2);
-            line-height: 1.65;
-            max-width: 50ch;
-        }
-
-        /* ===== ABOUT PILLARS ===== */
-        .pillars {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0 56px;
-            margin-top: 60px;
-        }
-
-        .pillar { padding-top: 26px; border-top: 1px solid var(--rule); }
-
-        .pillar h3 {
-            font-family: var(--serif);
-            font-weight: 400;
-            font-size: 1.5rem;
-            letter-spacing: -0.01em;
-            margin-bottom: 12px;
-        }
-
-        .pillar h3 .k {
-            font-family: var(--sans);
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--clay);
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .pillar p { font-size: 0.97rem; color: var(--ink-2); line-height: 1.68; }
-
-        /* ===== CONTACT ===== */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 56px;
-            align-items: stretch;
-        }
-
-        .contact-rows { margin-top: 8px; }
-
-        .contact-row {
-            display: grid;
-            grid-template-columns: 92px 1fr;
-            gap: 20px;
-            padding: 20px 0;
-            border-bottom: 1px solid var(--rule);
-            align-items: baseline;
-        }
-
-        .contact-row:first-child { border-top: 1px solid var(--rule); }
-
-        .contact-val { font-size: 1.02rem; color: var(--ink); }
-        .contact-val a { color: var(--clay); text-decoration: none; border-bottom: 1px solid rgba(176,81,44,0.35); }
-        .contact-val a:hover { border-bottom-color: var(--clay); }
-
-        .stamp {
-            background: var(--ink);
-            color: var(--paper);
-            padding: 40px;
-            min-height: 300px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stamp::after {
-            content: '';
-            position: absolute;
-            right: -60px; bottom: -90px;
-            width: 260px; height: 260px;
-            border: 1px solid rgba(250,247,242,0.12);
-            border-radius: 50%;
-        }
-
-        .stamp .label { color: rgba(250,247,242,0.45); }
-
-        .stamp-word {
-            font-family: var(--serif);
-            font-size: clamp(2.2rem, 4.6vw, 3.4rem);
-            line-height: 1.02;
-            letter-spacing: -0.02em;
-            position: relative;
-        }
-
-        .stamp-word em { font-style: italic; color: #d98a5f; }
-
-        .stamp-foot {
-            font-size: 0.82rem;
-            color: rgba(250,247,242,0.5);
-            position: relative;
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            border-top: 1px solid var(--rule);
-            padding: 34px 0 42px;
-        }
-
-        .foot-inner {
-            max-width: var(--max);
-            margin: 0 auto;
-            padding: 0 var(--pad);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-
-        .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
-
-        .foot-links a {
-            font-size: 0.8rem;
-            color: var(--ink-2);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .foot-links a:hover { color: var(--clay); }
-
-        .foot-copy { font-size: 0.8rem; color: var(--ink-3); }
-
-        /* ===== MOBILE OVERLAY ===== */
-        .mobile-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 1001;
-            background: var(--paper);
-            flex-direction: column;
-            justify-content: center;
-            gap: 4px;
-            padding: 0 var(--pad);
-        }
-
-        .mobile-overlay.open { display: flex; }
-
-        .mobile-overlay a {
-            font-family: var(--serif);
-            font-size: 2rem;
-            color: var(--ink);
-            text-decoration: none;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .mobile-overlay a:last-of-type { border-bottom: none; }
-
-        .mobile-close {
-            position: absolute;
-            top: 18px; right: var(--pad);
-            background: none; border: none;
-            font-size: 2rem;
-            line-height: 1;
-            color: var(--ink);
-            cursor: pointer;
-        }
-
-        /* ===== REVEAL ===== */
-        .sr { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .sr.visible { opacity: 1; transform: none; }
-        .sr-d1 { transition-delay: 0.07s; }
-        .sr-d2 { transition-delay: 0.14s; }
-        .sr-d3 { transition-delay: 0.21s; }
-
-        @media (prefers-reduced-motion: reduce) {
-            .sr { opacity: 1; transform: none; transition: none; }
-            html { scroll-behavior: auto; }
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 900px) {
-            .hero-grid { grid-template-columns: 1fr; gap: 34px; align-items: start; }
-            .hero-aside { padding-bottom: 0; }
-            .cols { grid-template-columns: 1fr; gap: 26px; }
-            .pillars { grid-template-columns: 1fr; gap: 0; }
-            .pillar { margin-top: 30px; }
-            .pillars .pillar:first-child { margin-top: 0; }
-            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-        }
-
-        @media (max-width: 640px) {
-            :root { --pad: 22px; }
-            .nav-links { display: none; }
-            .nav-hamburger { display: block; }
-            .hero { padding: 68px 0 56px; }
-            .hero-meta { margin-bottom: 30px; flex-wrap: wrap; gap: 10px; }
-            .hero h1 { max-width: 100%; }
-            .band { padding: 64px 0; }
-            .index-row { grid-template-columns: 40px 1fr; gap: 14px; }
-            .index-body { grid-column: 2; }
-            .index-title { font-size: 1.4rem; }
-            .stamp { padding: 28px; min-height: 240px; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoliVRapps — An app studio that finishes what it starts</title>
+<meta name="description" content="PoliVRapps is the app studio behind PoliVR. We design and build native iOS apps end to end: HomeGPT, Room Planner, MusicGen and Originality.AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f3; --card:#ffffff; --ink:#141413; --ink-2:#55534e; --ink-3:#8b8983; --line:#e6e3dc;
+  --wrap:1180px; --pad:clamp(20px,4vw,40px);
+  --font:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+::selection{background:#141413;color:#f7f6f3}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,246,243,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+.logo svg{width:22px;height:22px}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14.5px;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink)}
+.nav .cta{font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);transition:opacity .2s}
+.nav .cta:hover{opacity:.85}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
+.burger i:first-child{top:16px}.burger i:last-child{top:23px}
+.open .burger i:first-child{top:19.5px;transform:rotate(45deg)}
+.open .burger i:last-child{top:19.5px;transform:rotate(-45deg)}
+.sheet{display:none}
+
+/* hero */
+.hero{padding:clamp(72px,12vh,132px) 0 clamp(56px,9vh,96px);text-align:center}
+.eyebrow{display:block;font-size:14.5px;color:var(--ink-3);letter-spacing:.005em}
+h1{font-weight:640;font-size:clamp(42px,6.6vw,84px);line-height:1.02;letter-spacing:-.045em;max-width:14ch;margin:26px auto 22px}
+h1 em{font-style:italic;font-weight:500;color:var(--ink-2)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:52ch;margin:0 auto}
+.dock{display:flex;justify-content:center;gap:clamp(14px,2.6vw,30px);margin-top:clamp(44px,7vh,68px)}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:13.5px;color:var(--ink-2);font-weight:500}
+.ico{width:clamp(72px,9vw,112px);aspect-ratio:1;border-radius:23%;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 28px -10px rgba(20,20,19,.32),inset 0 0 0 .5px rgba(0,0,0,.08);background:#fff}
+.ico img{width:100%;height:100%;object-fit:cover}
+.dock a .ico{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.dock a:hover .ico{transform:translateY(-8px) scale(1.04);box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 40px -12px rgba(20,20,19,.38)}
+.dock a:nth-child(1) .ico{animation:bob 6s ease-in-out infinite}
+.dock a:nth-child(2) .ico{animation:bob 6s ease-in-out -1.5s infinite}
+.dock a:nth-child(3) .ico{animation:bob 6s ease-in-out -3s infinite}
+.dock a:nth-child(4) .ico{animation:bob 6s ease-in-out -4.5s infinite}
+@keyframes bob{50%{translate:0 -5px}}
+.hero .btns{display:flex;gap:12px;justify-content:center;margin-top:44px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);transition:border-color .2s,transform .2s}
+.btn:hover{border-color:#cfcbc2}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.dark:hover{opacity:.88}
+
+/* section heads */
+section{padding:clamp(72px,11vh,120px) 0}
+.kicker{font-size:13.5px;font-weight:600;color:var(--ink-3);letter-spacing:.01em;margin-bottom:14px}
+h2{font-weight:640;font-size:clamp(32px,4.2vw,52px);line-height:1.06;letter-spacing:-.04em;max-width:18ch}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
+.head p{color:var(--ink-2);max-width:42ch}
+
+/* apps */
+.apps{padding-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.app{--tint:#eee;--deep:#333;position:relative;overflow:hidden;border-radius:28px;background:var(--tint);padding:34px 34px 0;min-height:600px;display:flex;flex-direction:column;isolation:isolate}
+.app .top{display:flex;gap:18px;align-items:center}
+.app .ico{width:72px;box-shadow:0 8px 20px -8px rgba(20,20,19,.35),inset 0 0 0 .5px rgba(0,0,0,.08)}
+.app h3{font-weight:680;font-size:24px;letter-spacing:-.03em;line-height:1.15}
+.app .cat{font-size:14px;color:var(--deep);opacity:.75;margin-top:3px}
+.app p{margin-top:22px;font-size:17.5px;line-height:1.5;color:#2c2b28;max-width:38ch}
+.store{margin-top:22px;display:inline-flex;align-self:flex-start;align-items:center;gap:9px;height:42px;padding:0 16px 0 13px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;transition:transform .25s var(--ease)}
+.store svg{width:17px;height:17px}
+.store:hover{transform:translateY(-2px)}
+.shots{position:relative;margin-top:auto;height:330px}
+.shots img{position:absolute;bottom:-150px;width:44%;border-radius:22px;box-shadow:0 24px 50px -20px rgba(20,20,19,.45),0 0 0 1px rgba(0,0,0,.05);transition:transform .7s var(--ease)}
+.shots img:first-child{left:6%;transform:rotate(-4deg)}
+.shots img:last-child{right:6%;transform:rotate(4deg) translateY(28px)}
+.app:hover .shots img:first-child{transform:rotate(-6deg) translateY(-14px)}
+.app:hover .shots img:last-child{transform:rotate(6deg) translateY(10px)}
+.app.homegpt{--tint:#f4e6df;--deep:#8f3a24}
+.app.roomplanner{--tint:#efe8dc;--deep:#6b5640}
+.app.musicgen{--tint:#e9e6fb;--deep:#4b2bb0}
+.app.originality{--tint:#e7eaf0;--deep:#1b2440}
+
+/* practice */
+.practice{border-top:1px solid var(--line)}
+.practice h2{max-width:20ch}
+.practice .intro{color:var(--ink-2);margin-top:20px;max-width:52ch;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.steps figure{aspect-ratio:4/3.4;border-radius:24px;overflow:hidden;position:relative;margin-bottom:24px}
+.steps figure img.phone{position:absolute;left:50%;top:13%;width:58%;transform:translateX(-50%);border-radius:18px;box-shadow:0 20px 44px -18px rgba(20,20,19,.42),0 0 0 1px rgba(0,0,0,.05);transition:transform .8s var(--ease)}
+.steps article:hover figure img.phone{transform:translateX(-50%) translateY(-8px)}
+.steps .f1{background:#f4e6df}
+.steps .f2{background:#efe8dc}
+.steps .f3{background:#e9e8e4;display:grid;place-items:center}
+.homescreen{display:grid;grid-template-columns:repeat(2,auto);gap:22px 26px}
+.homescreen span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:500}
+.homescreen .ico{width:clamp(56px,5.4vw,76px)}
+.steps h3{font-size:22px;font-weight:650;letter-spacing:-.025em;margin-bottom:8px}
+.steps p{color:var(--ink-2);font-size:16.5px;max-width:40ch}
+
+/* studio */
+.studio .quote{font-weight:600;font-size:clamp(30px,4.4vw,56px);line-height:1.08;letter-spacing:-.04em;max-width:20ch}
+.studio .quote span{color:var(--ink-3)}
+.studio .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}
+.studio .about>p{color:var(--ink-2);max-width:44ch;font-size:18px}
+.mv{display:grid;gap:28px}
+.mv div{display:grid;grid-template-columns:90px 1fr;gap:6px 20px}
+.mv small{font-size:13px;font-weight:600;color:var(--ink-3);padding-top:4px}
+.mv h3{font-size:21px;font-weight:660;letter-spacing:-.025em}
+.mv p{grid-column:2;color:var(--ink-2);font-size:16px}
+
+/* contact */
+.contact .box{background:var(--ink);color:#f2f1ed;border-radius:32px;padding:clamp(40px,6vw,72px);display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;position:relative;overflow:hidden}
+.contact .kicker{color:#8f8d87}
+.contact h2{font-size:clamp(36px,5vw,64px);max-width:12ch}
+.contact .side{display:grid;gap:18px}
+.contact .mail{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em;border-bottom:1px solid rgba(242,241,237,.3);padding-bottom:6px;justify-self:start;transition:border-color .2s}
+.contact .mail:hover{border-color:#f2f1ed}
+.contact dl{display:grid;grid-template-columns:70px 1fr;gap:8px 16px;font-size:14.5px;color:#a9a7a0}
+.contact dt{color:#75736d}
+.contact .note{font-size:14.5px;color:#a9a7a0}
+
+footer{padding:36px 0 44px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--ink-3)}
+footer ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.hero .rv{transition-duration:1s}
+
+@media (max-width:960px){
+  .grid,.steps,.studio .about,.contact .box{grid-template-columns:1fr}
+  .steps{gap:44px}
+  .app{min-height:560px}
+  .head{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media (max-width:760px){
+  .nav ul,.nav .cta{display:none}
+  .burger{display:block}
+  .nav.open .sheet{display:grid}
+  .sheet{position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--pad) 22px;gap:2px}
+  .sheet a{padding:12px 0;font-size:20px;font-weight:600;letter-spacing:-.02em;border-bottom:1px solid var(--line)}
+  .dock{flex-wrap:wrap;gap:22px 20px;max-width:340px;margin-left:auto;margin-right:auto}
+  .dock a{width:calc(50% - 10px)}
+  .ico{width:88px}
+  .app{padding:26px 24px 0;min-height:520px}
+  .shots{height:280px}
+  .shots img{width:50%;bottom:-120px}
+  .mv div{grid-template-columns:1fr}
+  .mv p{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
-<body>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27z"/></symbol></svg>
 
-<div class="grain"></div>
-
-<!-- NAV -->
-<nav>
-    <div class="nav-inner">
-        <a href="#top" class="nav-logo"><span class="mark"></span>PoliVRapps</a>
-        <ul class="nav-links">
-            <li><a href="#work">What we do</a></li>
-            <li><a href="#about">Studio</a></li>
-            <li><a href="/terms-of-use">Terms</a></li>
-            <li><a href="/privacy-policy">Privacy</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="nav-hamburger" onclick="document.getElementById('mob').classList.add('open')" role="button" aria-label="Open menu">
-            <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="0" y1="1" x2="22" y2="1"/><line x1="0" y1="11" x2="22" y2="11"/></svg>
-        </div>
-    </div>
-</nav>
-
-<!-- MOBILE MENU -->
-<div class="mobile-overlay" id="mob">
-    <button class="mobile-close" onclick="closeMob()" aria-label="Close menu">&times;</button>
-    <a href="#work" onclick="closeMob()">What we do</a>
-    <a href="#about" onclick="closeMob()">Studio</a>
-    <a href="/terms-of-use">Terms</a>
-    <a href="/privacy-policy">Privacy</a>
-    <a href="#contact" onclick="closeMob()">Contact</a>
-</div>
-
-<!-- HERO -->
-<header class="hero" id="top">
-    <div class="wrap">
-        <div class="hero-meta label sr">
-            <span>An app studio by PoliVR</span>
-            <span class="dash"></span>
-            <span>iOS &amp; web, built in-house</span>
-        </div>
-        <div class="hero-grid">
-            <h1 class="sr sr-d1">An app studio that finishes what it <em class="accent">starts</em>.</h1>
-            <div class="hero-aside">
-                <p class="hero-sub sr sr-d2">We design and build native software end to end — the first sketch, the code, the App Store listing, and every update after it. Small team, one point of view.</p>
-                <div class="hero-actions sr sr-d3">
-                    <a href="#work" class="link-rule primary">What we do <span class="arr">→</span></a>
-                    <a href="#contact" class="link-rule">Get in touch <span class="arr">→</span></a>
-                </div>
-            </div>
-        </div>
-    </div>
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="PoliVRapps home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="#141413"/><path d="M8 17V7h4.6a3.3 3.3 0 0 1 0 6.6H8" fill="none" stroke="#f7f6f3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PoliVRapps
+    </a>
+    <ul>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#work">What we do</a></li>
+      <li><a href="#about">Studio</a></li>
+      <li><a href="/terms-of-use">Terms</a></li>
+      <li><a href="/privacy-policy">Privacy</a></li>
+    </ul>
+    <a class="cta" href="#contact">Contact</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+  <nav class="sheet">
+    <a href="#apps">Apps</a><a href="#work">What we do</a><a href="#about">Studio</a>
+    <a href="/terms-of-use">Terms</a><a href="/privacy-policy">Privacy</a><a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<!-- WHAT WE DO -->
-<section class="band" id="work">
-    <div class="wrap">
-        <div class="cols">
-            <div class="col-label label sr">01 — Practice</div>
-            <div>
-                <h2 class="h2 sr">From a blank file to a shipped app.</h2>
-                <p class="lede sr sr-d1">Design, engineering and release all sit in the same room, so nothing gets lost in a handoff and every product ships with a single, consistent point of view.</p>
-            </div>
-        </div>
-        <div class="index-list">
-            <div class="index-row sr">
-                <div class="index-num">01</div>
-                <div class="index-title">Product design</div>
-                <p class="index-body">Interfaces shaped around clarity, not clutter. Every screen earns its place, and every interaction does the obvious thing on the first try.</p>
-            </div>
-            <div class="index-row sr sr-d1">
-                <div class="index-num">02</div>
-                <div class="index-title">iOS engineering</div>
-                <p class="index-body">Native apps written in SwiftUI, with the backend and payments wired up by the same people who designed the screens. Fast, and it feels like it belongs on the platform.</p>
-            </div>
-            <div class="index-row sr sr-d2">
-                <div class="index-num">03</div>
-                <div class="index-title">Shipping &amp; support</div>
-                <p class="index-body">Review submissions, releases, and the unglamorous work after launch — crash reports, edge cases, the update nobody notices because it just works.</p>
-            </div>
-        </div>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow rv">An app studio by PoliVR — iOS &amp; web, built in-house</p>
+    <h1 class="rv">An app studio that finishes what it <em>starts.</em></h1>
+    <p class="lede rv">We design and build native software end to end — the first sketch, the code, the App Store listing, and every update after it. Small team, one point of view.</p>
+    <div class="dock rv">
+      <a href="#homegpt"><span class="ico"><img src="apps/homegpt.png" alt="HomeGPT app icon"></span>HomeGPT</a>
+      <a href="#roomplanner"><span class="ico"><img src="apps/roomplanner.png" alt="Room Planner app icon"></span>Room Planner</a>
+      <a href="#musicgen"><span class="ico"><img src="apps/musicgen.png" alt="MusicGen app icon"></span>MusicGen</a>
+      <a href="#originality"><span class="ico"><img src="apps/originality.png" alt="Originality.AI app icon"></span>Originality.AI</a>
     </div>
+    <div class="btns rv">
+      <a class="btn dark" href="#work">What we do</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
 </section>
 
-<!-- STUDIO -->
-<section class="band tinted" id="about">
-    <div class="wrap">
-        <div class="cols">
-            <div class="col-label label sr">02 — Studio</div>
-            <div>
-                <h2 class="h2 sr">We build software that respects the people who use it.</h2>
-                <p class="lede sr sr-d1">PoliVRapps is the app studio behind PoliVR — a small group of designers and engineers who care about craft, and who think good software should be useful first and a pleasure to use second.</p>
-            </div>
-        </div>
-        <div class="pillars">
-            <div class="pillar sr sr-d1">
-                <h3><span class="k">Mission</span>Fewer apps, made properly.</h3>
-                <p>Build genuinely useful, beautifully made apps that make an everyday task a little simpler. Our reputation rests on two things: people who keep using what we ship, and a team that takes pride in it.</p>
-            </div>
-            <div class="pillar sr sr-d2">
-                <h3><span class="k">Vision</span>Known for quality, not volume.</h3>
-                <p>Grow into a studio that is trusted for how well its work holds up. We keep learning, keep sharpening the design, and keep looking for the next thing that is actually worth building.</p>
-            </div>
-        </div>
+<section class="apps" id="apps">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker">Our apps</div>
+        <h2 class="rv">Live on the App Store.</h2>
+      </div>
     </div>
+    <div class="grid">
+      <article class="app homegpt rv" id="homegpt">
+        <div class="top"><span class="ico"><img src="apps/homegpt.png" alt=""></span><div><h3>HomeGPT</h3><div class="cat">AI Home Design</div></div></div>
+        <p>Snap any room, choose a style, and see a realistic redesign in seconds. Remove or replace any object with a tap.</p>
+        <a class="store" href="https://apps.apple.com/us/app/homegpt-ai-home-design/id6811967470" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg>View on the App Store</a>
+        <div class="shots"><img src="apps/homegpt_s0.jpg" alt="HomeGPT screenshot" loading="lazy"><img src="apps/homegpt_s2.jpg" alt="HomeGPT screenshot" loading="lazy"></div>
+      </article>
+
+      <article class="app roomplanner rv" id="roomplanner">
+        <div class="top"><span class="ico"><img src="apps/roomplanner.png" alt=""></span><div><h3>Room Planner</h3><div class="cat">3D Home Layout</div></div></div>
+        <p>Scan your room with LiDAR or enter measurements by hand, then plan, measure and furnish it in 3D.</p>
+        <a class="store" href="https://apps.apple.com/us/app/room-planner-3d-home-layout/id6834477739" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg>View on the App Store</a>
+        <div class="shots"><img src="apps/roomplanner_s0.jpg" alt="Room Planner screenshot" loading="lazy"><img src="apps/roomplanner_s2.jpg" alt="Room Planner screenshot" loading="lazy"></div>
+      </article>
+
+      <article class="app musicgen rv" id="musicgen">
+        <div class="top"><span class="ico"><img src="apps/musicgen.png" alt=""></span><div><h3>MusicGen</h3><div class="cat">AI Music Generator</div></div></div>
+        <p>Train your own voice and cover the songs you love, or describe a mood and get an original track.</p>
+        <a class="store" href="https://apps.apple.com/us/app/musicgen-ai-music-generator/id6797503560" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg>View on the App Store</a>
+        <div class="shots"><img src="apps/musicgen_s0.jpg" alt="MusicGen screenshot" loading="lazy"><img src="apps/musicgen_s1.jpg" alt="MusicGen screenshot" loading="lazy"></div>
+      </article>
+
+      <article class="app originality rv" id="originality">
+        <div class="top"><span class="ico"><img src="apps/originality.png" alt=""></span><div><h3>Originality.AI</h3><div class="cat">AI Detector</div></div></div>
+        <p>A writing companion that checks, polishes and cites your work, from first draft to final version, in one place.</p>
+        <a class="store" href="https://apps.apple.com/us/app/originality-ai-ai-detector/id6786447784" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg>View on the App Store</a>
+        <div class="shots"><img src="apps/originality_s0.jpg" alt="Originality.AI screenshot" loading="lazy"><img src="apps/originality_s2.jpg" alt="Originality.AI screenshot" loading="lazy"></div>
+      </article>
+    </div>
+  </div>
 </section>
 
-<!-- CONTACT -->
-<section class="band" id="contact">
-    <div class="wrap">
-        <div class="contact-grid">
-            <div>
-                <div class="label sr" style="margin-bottom:22px;">03 — Contact</div>
-                <h2 class="h2 sr">Get in touch.</h2>
-                <div class="contact-rows sr sr-d1">
-                    <div class="contact-row">
-                        <div class="label">Email</div>
-                        <div class="contact-val"><a href="mailto:adminpolivr@gmail.com">adminpolivr@gmail.com</a></div>
-                    </div>
-                    <div class="contact-row">
-                        <div class="label">Studio</div>
-                        <div class="contact-val">PoliVRapps — a studio by PoliVR</div>
-                    </div>
-                </div>
-            </div>
-            <div class="stamp sr sr-d2">
-                <div class="label">PoliVRapps</div>
-                <div class="stamp-word">Tell us what you<br>want <em>built</em>.</div>
-                <div class="stamp-foot">We read every message.</div>
-            </div>
-        </div>
+<section class="practice" id="work">
+  <div class="wrap">
+    <div class="kicker">What we do</div>
+    <h2 class="rv">From a blank file to a shipped app.</h2>
+    <p class="intro rv">Design, engineering and release all sit in the same room, so nothing gets lost in a handoff and every product ships with a single, consistent point of view.</p>
+    <div class="steps">
+      <article class="rv">
+        <figure class="f1"><img class="phone" src="apps/homegpt_s1.jpg" alt="HomeGPT customization screen" loading="lazy"></figure>
+        <h3>Product design</h3>
+        <p>Interfaces shaped around clarity, not clutter. Every screen earns its place, and every interaction does the obvious thing on the first try.</p>
+      </article>
+      <article class="rv">
+        <figure class="f2"><img class="phone" src="apps/roomplanner_s1.jpg" alt="Room Planner 3D editing screen" loading="lazy"></figure>
+        <h3>iOS engineering</h3>
+        <p>Native apps written in SwiftUI, with the backend and payments wired up by the same people who designed the screens. Fast, and it feels like it belongs on the platform.</p>
+      </article>
+      <article class="rv">
+        <figure class="f3"><div class="homescreen">
+          <span><span class="ico"><img src="apps/homegpt.png" alt=""></span>HomeGPT</span>
+          <span><span class="ico"><img src="apps/roomplanner.png" alt=""></span>Room Planner</span>
+          <span><span class="ico"><img src="apps/musicgen.png" alt=""></span>MusicGen</span>
+          <span><span class="ico"><img src="apps/originality.png" alt=""></span>Originality.AI</span>
+        </div></figure>
+        <h3>Shipping &amp; support</h3>
+        <p>Review submissions, releases, and the unglamorous work after launch — crash reports, edge cases, the update nobody notices because it just works.</p>
+      </article>
     </div>
+  </div>
 </section>
 
-<!-- FOOTER -->
+<section class="studio" id="about">
+  <div class="wrap">
+    <div class="kicker">Studio</div>
+    <p class="quote rv">We build software that respects <span>the people who use it.</span></p>
+    <div class="about">
+      <p class="rv">PoliVRapps is the app studio behind PoliVR — a small group of designers and engineers who care about craft, and who think good software should be useful first and a pleasure to use second.</p>
+      <div class="mv">
+        <div class="rv"><small>Mission</small><h3>Fewer apps, made properly.</h3><p>Build genuinely useful, beautifully made apps that make an everyday task a little simpler. Our reputation rests on two things: people who keep using what we ship, and a team that takes pride in it.</p></div>
+        <div class="rv"><small>Vision</small><h3>Known for quality, not volume.</h3><p>Grow into a studio that is trusted for how well its work holds up. We keep learning, keep sharpening the design, and keep looking for the next thing that is actually worth building.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="box rv">
+      <div>
+        <div class="kicker">Get in touch.</div>
+        <h2>Tell us what you want built.</h2>
+      </div>
+      <div class="side">
+        <a class="mail" href="mailto:adminpolivr@gmail.com">adminpolivr@gmail.com</a>
+        <dl><dt>Email</dt><dd>adminpolivr@gmail.com</dd><dt>Studio</dt><dd>PoliVRapps — a studio by PoliVR</dd></dl>
+        <p class="note">We read every message.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
-    <div class="foot-inner">
-        <div class="foot-links">
-            <a href="#top">Home</a>
-            <a href="#work">What we do</a>
-            <a href="#about">Studio</a>
-            <a href="/terms-of-use">Terms of Use</a>
-            <a href="/privacy-policy">Privacy Policy</a>
-            <a href="mailto:adminpolivr@gmail.com">Contact</a>
-        </div>
-        <div class="foot-copy">&copy; 2026 PoliVR. All rights reserved.</div>
-    </div>
+  <div class="wrap">
+    <ul>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#work">What we do</a></li>
+      <li><a href="#about">Studio</a></li>
+      <li><a href="/terms-of-use">Terms of Use</a></li>
+      <li><a href="/privacy-policy">Privacy Policy</a></li>
+      <li><a href="mailto:adminpolivr@gmail.com">Contact</a></li>
+    </ul>
+    <span>© 2026 PoliVR. All rights reserved.</span>
+  </div>
 </footer>
 
 <script>
-function closeMob() { document.getElementById('mob').classList.remove('open'); }
+(() => {
+  const nav = document.querySelector('.nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+  const burger = nav.querySelector('.burger');
+  const setOpen = o => { nav.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
+  burger.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.querySelectorAll('.sheet a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.rv').forEach((el, i) => {
+    if (el.closest('.hero')) el.style.transitionDelay = (i * 0.08) + 's';
+    io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
